@@ -11,18 +11,24 @@ func NewCache(interval time.Duration) Cache {
 		mu:    &sync.Mutex{},
 	}
 
-	cache.reapLoop(interval)
+	go cache.reapLoop(interval)
 	return cache
 }
 
 func (c *Cache) Add(key string, val []byte) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
 	c.cache[key] = cacheEntry{
-		createdAt: time.Now(),
+		createdAt: time.Now().UTC(),
 		val:       val,
 	}
 }
 
 func (c *Cache) Get(key string) ([]byte, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
 	entry, ok := c.cache[key]
 	if !ok {
 		return nil, false
@@ -34,15 +40,15 @@ func (c *Cache) Get(key string) ([]byte, bool) {
 func (c *Cache) reapLoop(interval time.Duration) {
 	ticker := time.NewTicker(interval)
 
-	go func() {
-		for range ticker.C {
-			for key, entry := range c.cache {
-				now := time.Now()
+	for range ticker.C {
+		c.mu.Lock()
+		for key, entry := range c.cache {
+			now := time.Now().UTC()
 
-				if now.After(entry.createdAt.Add(interval)) {
-					delete(c.cache, key)
-				}
+			if now.After(entry.createdAt.Add(interval)) {
+				delete(c.cache, key)
 			}
 		}
-	}()
+		c.mu.Unlock()
+	}
 }
