@@ -2,11 +2,9 @@ package main
 
 import (
 	"fmt"
-
-	"github.com/Sasakiai/pokedexcli/pokeapi"
 )
 
-func commandHelp(cfg *pokeapi.Config) error {
+func commandHelp(cfg *config) error {
 	fmt.Println()
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")

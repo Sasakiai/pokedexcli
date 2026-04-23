@@ -2,27 +2,20 @@ package main
 
 import (
 	"fmt"
-
-	"github.com/Sasakiai/pokedexcli/pokeapi"
 )
 
-func commandMap(cfg *pokeapi.Config) error {
-	url := ""
-	if cfg.Next != nil {
-		url = *cfg.Next
-	}
-
-	locationAreaBatch, err := pokeapi.GetLocationAreaBatch(url)
+func commandMap(cfg *config) error {
+	locationAreaBatch, err := cfg.pokeapiClient.ListLocations(cfg.nextLocationsURL)
 	if err != nil {
 		return err
 	}
 
+	cfg.nextLocationsURL = locationAreaBatch.Next
+	cfg.prevLocationsURL = locationAreaBatch.Previous
+
 	for _, location := range locationAreaBatch.Results {
 		fmt.Println(location.Name)
 	}
-
-	cfg.Next = locationAreaBatch.Next
-	cfg.Previous = locationAreaBatch.Previous
 
 	return nil
 }

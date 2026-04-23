@@ -1,5 +1,18 @@
 package main
 
+import (
+	"time"
+
+	"github.com/Sasakiai/pokedexcli/internal/pokeapi"
+)
+
 func main() {
-	startRepl()
+	client := pokeapi.NewClient(5 * time.Second)
+	config := &config{
+		pokeapiClient:    client,
+		nextLocationsURL: nil,
+		prevLocationsURL: nil,
+	}
+
+	startRepl(config)
 }
