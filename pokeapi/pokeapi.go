@@ -7,8 +7,8 @@ import (
 )
 
 type Config struct {
-	Next     string `json:"next"`
-	Previous any    `json:"previous"`
+	Next     *string `json:"next"`
+	Previous *string `json:"previous"`
 }
 
 type LocationAreaBatch struct {
@@ -30,7 +30,7 @@ func GetLocationAreaBatch(endpoint string) (LocationAreaBatch, error) {
 	if endpoint == "" {
 		endpointURL += "location-area"
 	} else {
-		endpointURL += endpoint
+		endpointURL = endpoint
 	}
 
 	res, err := http.Get(endpointURL)

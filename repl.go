@@ -5,10 +5,16 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/Sasakiai/pokedexcli/pokeapi"
 )
 
 func startRepl() {
 	scanner := bufio.NewScanner(os.Stdin)
+	config := &pokeapi.Config{
+		Next:     nil,
+		Previous: nil,
+	}
 
 	for {
 		fmt.Print("Pokedex > ")
@@ -22,7 +28,7 @@ func startRepl() {
 		command := input[0]
 
 		if cmd, ok := getCommands()[command]; ok {
-			cmd.callback()
+			cmd.callback(config)
 		} else {
 			fmt.Println("Unknown command")
 		}
@@ -39,7 +45,7 @@ func cleanInput(text string) []string {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(cfg *pokeapi.Config) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -58,6 +64,11 @@ func getCommands() map[string]cliCommand {
 			name:        "map",
 			description: "Displays batch of location areas",
 			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Displays previous batch of location areas",
+			callback:    commandMapBack,
 		},
 	}
 }

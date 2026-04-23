@@ -6,8 +6,13 @@ import (
 	"github.com/Sasakiai/pokedexcli/pokeapi"
 )
 
-func commandMap() error {
-	locationAreaBatch, err := pokeapi.GetLocationAreaBatch("")
+func commandMap(cfg *pokeapi.Config) error {
+	url := ""
+	if cfg.Next != nil {
+		url = *cfg.Next
+	}
+
+	locationAreaBatch, err := pokeapi.GetLocationAreaBatch(url)
 	if err != nil {
 		return err
 	}
@@ -15,6 +20,9 @@ func commandMap() error {
 	for _, location := range locationAreaBatch.Results {
 		fmt.Println(location.Name)
 	}
+
+	cfg.Next = locationAreaBatch.Next
+	cfg.Previous = locationAreaBatch.Previous
 
 	return nil
 }
