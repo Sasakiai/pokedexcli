@@ -12,6 +12,7 @@ func main() {
 		pokeapiClient:    client,
 		nextLocationsURL: nil,
 		prevLocationsURL: nil,
+		pokedex:          make(map[string]pokeapi.Pokemon),
 	}
 
 	startRepl(config)
