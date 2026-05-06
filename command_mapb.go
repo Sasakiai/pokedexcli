@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandMapBack(cfg *config) error {
+func commandMapBack(cfg *config, args []string) error {
 	if cfg.prevLocationsURL == nil {
 		fmt.Println("You're on the first page.")
 		return nil
