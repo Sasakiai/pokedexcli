@@ -18,7 +18,7 @@ func decodeLocationDetails(data []byte) (LocationAreaDetails, error) {
 }
 
 func (c *Client) LocationDetails(location string) (LocationAreaDetails, error) {
-	pageURL := fmt.Sprintf("%s/location-area/%s", baseUrl, location)
+	pageURL := fmt.Sprintf("%s/%s", locationAreaUrl, location)
 
 	if val, ok := c.cache.Get(pageURL); ok {
 		locationDetails, err := decodeLocationDetails(val)

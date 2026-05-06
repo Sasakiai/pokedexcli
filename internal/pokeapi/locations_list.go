@@ -17,7 +17,7 @@ func decodeLocations(data []byte) (LocationAreaBatch, error) {
 }
 
 func (c *Client) ListLocations(pageURL *string) (LocationAreaBatch, error) {
-	url := baseUrl + "/location-area"
+	url := locationAreaUrl
 	if pageURL != nil {
 		url = *pageURL
 	}
