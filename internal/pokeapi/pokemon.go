@@ -33,12 +33,12 @@ func (c *Client) GetPokemon(pokemon string) (Pokemon, error) {
 
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
-		return Pokemon{}, nil
+		return Pokemon{}, err
 	}
 
 	pokemonData, err := decodePokemon(data)
 	if err != nil {
-		return Pokemon{}, nil
+		return Pokemon{}, err
 	}
 
 	return pokemonData, nil
