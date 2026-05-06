@@ -20,6 +20,15 @@ func decodePokemon(data []byte) (Pokemon, error) {
 func (c *Client) GetPokemon(pokemon string) (Pokemon, error) {
 	pageURL := fmt.Sprintf("%s/%s", pokemonUrl, pokemon)
 
+	if val, ok := c.cache.Get(pageURL); ok {
+		pokemonData, err := decodePokemon(val)
+		if err != nil {
+			return Pokemon{}, err
+		}
+
+		return pokemonData, nil
+	}
+
 	req, err := http.NewRequest("GET", pageURL, nil)
 	if err != nil {
 		return Pokemon{}, err
@@ -40,6 +49,8 @@ func (c *Client) GetPokemon(pokemon string) (Pokemon, error) {
 	if err != nil {
 		return Pokemon{}, err
 	}
+
+	c.cache.Add(pageURL, data)
 
 	return pokemonData, nil
 }
