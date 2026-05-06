@@ -76,5 +76,10 @@ func getCommands() map[string]cliCommand {
 			description: "Displays previous batch of location areas",
 			callback:    commandMapBack,
 		},
+		"explore": {
+			name:        "explore",
+			description: "Displays pokemon encounters of given location area",
+			callback:    commandExplore,
+		},
 	}
 }
