@@ -1,10 +1,5 @@
 package pokeapi
 
-type NamedResource struct {
-	Name string `json:"name"`
-	URL  string `json:"url"`
-}
-
 type LocationAreaBatch struct {
 	Next     *string `json:"next"`
 	Previous *string `json:"previous"`
